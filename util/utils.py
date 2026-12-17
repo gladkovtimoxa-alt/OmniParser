@@ -19,7 +19,7 @@ import numpy as np
 from matplotlib import pyplot as plt
 import easyocr
 from paddleocr import PaddleOCR
-reader = easyocr.Reader(['en'])
+reader = easyocr.Reader(['ru', 'en'])
 try:
     paddle_ocr = PaddleOCR(
         lang='en',  # other lang also available
