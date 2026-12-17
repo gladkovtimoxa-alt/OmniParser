@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Проверка OmniParser: скриншот десктопа -> структурированные элементы GUI."""
-import base64, json, os, sys, time
+import base64, io, json, os, sys, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
@@ -29,12 +29,12 @@ t1 = time.time()
 dino_img, parsed = parser.parse(b64)
 print(f"[parse] {time.time()-t1:.1f}s, elements: {len(parsed)}", flush=True)
 
-# аннотированное изображение
+# аннотированное изображение (get_som_labeled_img возвращает base64-строку PNG)
 img = dino_img
-if isinstance(img, np.ndarray):
+if isinstance(img, str):
+    img = Image.open(io.BytesIO(base64.b64decode(img)))
+elif isinstance(img, np.ndarray):
     img = Image.fromarray(img)
-elif not hasattr(img, "save"):
-    img = Image.open(IMG)
 img.save(os.path.join(ROOT, "parsed_annotated.png"))
 
 # элементы в JSON
